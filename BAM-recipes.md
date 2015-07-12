@@ -27,12 +27,18 @@ The *PacBio BAM index* file (extension `bam.pbi`) contains a table of semantic i
 # BAM file manipulation
 
 ## A note on PacBio's "dataset" concept
+Manually slicing and dicing large data files is very expensive in I/O and even CPU.  In the 3.0 SMRTanalysis release, PacBio software relies more on *implicit* slicing and dicing, mediated by the *DataSet* abstraction, wherein the split/merge/demultiplex operations needed to run an analysis are represented implicitly in an XML format. These implicit instructions are then used to inform an analysis application of *which read records* it should use in its analysis.  The effect is the same as if the explict (and heavyweight) split/merge/demultiplex operations had been performed, but the resource usage will typically be much less.
+
+Nonetheless, there are still use cases for manually sawing a BAM file into pieces, or concatenating BAM files...  So here are a few recipes. 
 
 ## A note on SAMtools and bamtools
 
+
+
 ## Merging
+
+Use `bamtools`:
 
 ## Filtering
 
 ## Splitting
-
