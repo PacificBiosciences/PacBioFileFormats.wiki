@@ -33,6 +33,9 @@ Nonetheless, there are still use cases for manually sawing a BAM file into piece
 
 ## A note on SAMtools and bamtools
 
+SAMtools sometimes poses challenges with PacBio BAM files.  In particular, when merging BAM files, SAMtools output does not include all of the read groups found in the input files.  Additionally, SAMtools does not respect the ``@HD::pb`` tag we use to indicate our version of the BAM spec---SAMtools operations will sometimes omit it in output, rendering the output file invalid.
+
+bamtools is a great alternative to SAMtools, and it preserves the semantics we expect, so most of our instructions will focus on bamtools.
 
 
 ## Merging
