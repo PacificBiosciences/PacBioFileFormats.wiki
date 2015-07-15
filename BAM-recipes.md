@@ -13,10 +13,15 @@ For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam
 
 BLASR can now output BAM directly, but it is still recommended to use `pbalign` (for now at least), which wraps the BLASR calls
 
-    #            {INPUT}           {REFERENCE}           {OUTPUT}
+    #            {INPUT}           {REFERENCE}            {OUTPUT}
     $ pbalign m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
 
-`pbalign` is nice because it will sort and index your output BAM automatically.
+`pbalign` is nice because it will sort and index your output BAM automatically.  Here are some
+options you might want to use with `pbalign`:
+    
+    #         {#threads}              {options to pass through to BLASR}
+    $ pbalign --nproc 16 --algorithmOptions="-minRawSubreadScore 800 -bestn 1" \
+    >   m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
 
 
 ## Indexing a BAM file
