@@ -6,7 +6,7 @@ _This section assumes you have the 3.0 SMRTanalysis stack installed_
 For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam` to get them into a one BAM file:
 
 ```shell
-    $ bax2bam m.1.bax.h5 m.2.bax.h5 m.3.bax.h5
+$ bax2bam m.1.bax.h5 m.2.bax.h5 m.3.bax.h5
 ```
 (output will be `m.subreads.bam`)
 
@@ -15,30 +15,34 @@ For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam
 BLASR can now output BAM directly, but it is still recommended to use `pbalign` (for now at least), which wraps the BLASR calls
 
 ```shell
-    #            {INPUT}           {REFERENCE}            {OUTPUT}
-    $ pbalign m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
+#            {INPUT}           {REFERENCE}            {OUTPUT}
+$ pbalign m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
 ```
 
 `pbalign` is nice because it will sort and index your output BAM automatically.  Here are some
 options you might want to use with `pbalign`:
     
-    #         {#threads}              {options to pass through to BLASR}
-    $ pbalign --nproc 16 --algorithmOptions="-minRawSubreadScore 800 -bestn 1" \
-    >   m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
-
+```shell
+#         {#threads}              {options to pass through to BLASR}
+$ pbalign --nproc 16 --algorithmOptions="-minRawSubreadScore 800 -bestn 1" \
+>   m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
+```
 
 ## Indexing a BAM file
 
 The standard SAMtools BAM index file (extention `bam.bai`) allows fast range queries in aligned BAM files.  It's not particularly useful for unaligned ("basecalls") BAM files.
 
-    $ samtools index m.aligned_subreads.bam
-
+```shell
+$ samtools index m.aligned_subreads.bam
+```
 (will create `m.aligned_subreads.bam.bai`)
 
 The *PacBio BAM index* file (extension `bam.pbi`) contains a table of semantic information about each read and its alignment (if applicable).  It's only necessary for some PacBio workflows---but even for those where it's not necessary, it can make analysis faster.
 
-    $ pbindex m.subreads.bam             # creates "m.subreads.bam.pbi"
-    $ pbindex m.aligned_subreads.bam     # creates "m.aligned_subreads.bam.pbi"
+```shell
+$ pbindex m.subreads.bam             # creates "m.subreads.bam.pbi"
+$ pbindex m.aligned_subreads.bam     # creates "m.aligned_subreads.bam.pbi"
+```
 
 # BAM file manipulation
 
