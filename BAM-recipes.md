@@ -11,6 +11,14 @@ For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam
 
 ## Aligning a basecalls BAM file to build an aligned BAM File
 
+BLASR can now output BAM directly, but it is still recommended to use `pbalign` (for now at least), which wraps the BLASR calls
+
+    #            {INPUT}           {REFERENCE}           {OUTPUT}
+    $ pbalign m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
+
+`pbalign` is nice because it will sort and index your output BAM automatically.
+
+
 ## Indexing a BAM file
 
 The standard SAMtools BAM index file (extention `bam.bai`) allows fast range queries in aligned BAM files.  It's not particularly useful for unaligned ("basecalls") BAM files.
