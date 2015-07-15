@@ -1,6 +1,6 @@
 # BAM file creation
 
-_This section assumes you have the 3.0 SMRTanalysis stack installed_
+_This page assumes you have the 3.0 SMRTanalysis stack installed_
 
 ## Building a basecalls BAM file (no alignments)
 For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam` to get them into a one BAM file:
