@@ -5,16 +5,19 @@ _This section assumes you have the 3.0 SMRTanalysis stack installed_
 ## Building a basecalls BAM file (no alignments)
 For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam` to get them into a one BAM file:
 
+```shell
     $ bax2bam m.1.bax.h5 m.2.bax.h5 m.3.bax.h5
-
+```
 (output will be `m.subreads.bam`)
 
 ## Aligning a basecalls BAM file to build an aligned BAM File
 
 BLASR can now output BAM directly, but it is still recommended to use `pbalign` (for now at least), which wraps the BLASR calls
 
+```shell
     #            {INPUT}           {REFERENCE}            {OUTPUT}
     $ pbalign m.subreads.bam ecoliK12_strain5.fasta m.aligned_subreads.bam 
+```
 
 `pbalign` is nice because it will sort and index your output BAM automatically.  Here are some
 options you might want to use with `pbalign`:
