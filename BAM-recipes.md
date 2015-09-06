@@ -1,6 +1,6 @@
 # BAM file creation
 
-_This page assumes you have the 3.0 SMRTanalysis stack installed_
+_This page assumes you have the 3.0 SMRTanalysis stack installed_.  There is no other supported way to build BAM files according to our requirements.  So, for example, if you do not have `bax2bam` available, there is no other supported way to build a compliant BAM file adhering to our requirements.
 
 ## Building a basecalls BAM file (no alignments)
 For each run, the PacBio RS gives you three "bax.h5" output files.  Use `bax2bam` to get them into a one BAM file:
@@ -10,9 +10,10 @@ $ bax2bam m.1.bax.h5 m.2.bax.h5 m.3.bax.h5
 ```
 (output will be `m.subreads.bam`)
 
+
 ## Aligning a basecalls BAM file to build an aligned BAM File
 
-BLASR can now output BAM directly, but it is still recommended to use `pbalign` (for now at least), which wraps the BLASR calls
+BLASR can now output BAM directly, but it is still recommended to use `pbalign` (for now at least), which wraps the BLASR calls.  **Note that the input BAM file must have been constructed using `bax2bam`---there is no other supported means to construct BAM files complying with our specifications.**
 
 ```shell
 #            {INPUT}           {REFERENCE}            {OUTPUT}
