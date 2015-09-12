@@ -1,0 +1,1 @@
+IGV is a nice genome browser but it takes a little tweaking to get it to work well with long read data.  Here are some tips.
