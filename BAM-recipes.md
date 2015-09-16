@@ -60,7 +60,7 @@ bamtools is a great alternative to SAMtools, and it preserves the semantics we e
 
 
 ## Merging
-using bamtools a list of subread bam files contained in a fofn can be converted to a single bam file.
+Using bamtools a list of subread files contained in a fofn can be converted to a single bam file.
 ```shell
 $ bamtools merge -list subreadBamFiles.fofn -out subreads.bam
 ```
