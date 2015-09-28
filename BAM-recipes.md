@@ -68,11 +68,9 @@ $ bamtools merge -list subreadBamFiles.fofn -out subreads.bam
 ## Filtering
 
 ## Splitting
-Temporary hack for splitting bam files by barcode into fastq.  Barcode scoring files (<movie>.bc.h5) are generated in H5 format and then used to split bam files.  *Please note* This is a temporary hack for early adopters of PacBio BAM format who wish to demultiplex to fastq. 
+Temporary hack for splitting bam files by barcode into fastq.  Barcode scoring files (<movie>.bc.h5) are generated in H5 format and then used to split bam files.  *Please note* This is a temporary hack for early adopters of PacBio BAM format who wish to demultiplex to fastq. Demultiplexing script can be found (here)[https://github.com/PacificBiosciences/Bioinformatics-Training/blob/master/scripts/bamCCSBarcodeDemultiplex.py].
 ```shell
 $ SMRTWRAP=/path/to/SmrtAnalysis/current/smrtcmds/bin/smrtwrap
 $ $SMRTWRAP pbbarcode labelZmws barcode.fasta input.fofn --outFofn barcode.fofn
 $ SMRTWRAP python bamCCSBarcodeDemultiplex.py ccs.bam barcode.fofn
-```
-$  
 ```
