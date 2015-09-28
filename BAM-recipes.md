@@ -72,5 +72,5 @@ Temporary hack for splitting bam files by barcode into fastq.  Barcode scoring f
 ```shell
 $ SMRTWRAP=/path/to/SmrtAnalysis/current/smrtcmds/bin/smrtwrap
 $ $SMRTWRAP pbbarcode labelZmws barcode.fasta input.fofn --outFofn barcode.fofn
-$ SMRTWRAP python bamCCSBarcodeDemultiplex.py ccs.bam barcode.fofn
+$ $SMRTWRAP python bamCCSBarcodeDemultiplex.py ccs.bam barcode.fofn
 ```
