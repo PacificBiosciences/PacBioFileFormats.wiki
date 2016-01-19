@@ -69,22 +69,22 @@ $ bamtools merge -list subreadBamFiles.fofn -out subreads.bam
 
 Example For Barcode #1:
 ```shell
-samtools view -h INPUT_FILE  |  egrep '^@|bc:B:S,0,0'  |  samtools view -bS - > OUTPUT_FILE
+$ samtools view -h INPUT_FILE  |  egrep '^@|bc:B:S,0,0'  |  samtools view -bS - > OUTPUT_FILE
 ```
 
-Break it down:
-```shell
+Breaking it down:
+```
 samtools view -h INPUT_FILE
 ```
 Read and decompress the file into an easy-to-read text file
 
-```shell
+```
 egrep '^@|bc:B:S,0,0'
 ```
 The "^@" captures all of the header lines, while the the part after the "|" is the barcode tag we expect - the last two numbers are the expected barcode Id's.
 Since the numbers are zero indexed, and always reported in pairs, 1--1 is recorded as "0,0".  Similarly asymmetric pair 42--43 would be "bc:B:S,41,42"
 
-```shell
+```
 samtools view -bS -
 ```
 Read the lines of text give, and convert them back into the compressed binary form our tools use.
