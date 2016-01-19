@@ -67,6 +67,26 @@ $ bamtools merge -list subreadBamFiles.fofn -out subreads.bam
 
 ## Filtering
 
+Example For Barcode #1:
+```shell
+samtools view -h INPUT_FILE  |  egrep '^@|bc:B:S,0,0'  |  samtools view -bS - > OUTPUT_FILE
+```
+
+Break it down:
+1) "samtools view -h INPUT_FILE"
+Read and decompress the file into an easy-to-read text file
+
+2a) "egrep '^@|bc:B:S,0,0' "
+The "^@" captures all of the header lines, while the the part after the "|" is the barcode tag we expect - the last two numbers are the expected barcode Id's.
+Since the numbers are zero indexed, and always reported in pairs, 1--1 is recorded as "0,0".  Similarly asymmetric pair 42--43 would be "bc:B:S,41,42"
+
+3) "samtools view -bS -"
+Read the lines of text give, and convert them back into the compressed binary form our tools use.
+NOTE: The dash-character at the end of the command is required, as this directs samtools to read from the STDIN stream instead of a file.  
+
+4) "> OUTPUT_FILE"
+Direct the newly formatted data to the desired file.
+
 ## Splitting
 Temporary hack for splitting bam files by barcode into fastq.  Barcode scoring files (<movie>.bc.h5) are generated in H5 format and then used to split bam files.  *Please note* This is a temporary hack for early adopters of PacBio BAM format who wish to demultiplex to fastq. Demultiplexing script can be found [here](https://github.com/PacificBiosciences/Bioinformatics-Training/blob/master/scripts/bamCCSBarcodeDemultiplex.py).
 ```shell
