@@ -104,7 +104,7 @@ Direct the newly formatted data to the desired file.
 
 ## Barcode splitting for command-line analysis
 
-We can use the [dataset abstraction](http://pacbiofileformats.readthedocs.org/en/3.0/DataSet.html) to generate different input xml files for each barcode in a dataset, which can then be passed to other tools as desired.  No new BAM files are created in the splitting, just the xml files.  We start with the converted but not yet barcoded `m.subreads.bam` and `m.scraps.bam` from above:
+We can use the [dataset abstraction](http://pacificbiosciences.github.io/pbcore/pbcore.io.dataset.html) to generate different input xml files for each barcode in a dataset, which can then be passed to other tools as desired.  No new BAM files are created in the splitting, just the xml files.  We start with the converted but not yet barcoded `m.subreads.bam` and `m.scraps.bam` from above and add barcodes using bam2bam:
 
 ```
 $ bam2bam --barcodes pacbio_barcoded_adapters.fasta -o m.barcoded m.subreads.bam m.scraps.bam
