@@ -101,3 +101,42 @@ NOTE: The dash-character at the end of the command is required, as this directs 
 "> OUTPUT_FILE"
 ```
 Direct the newly formatted data to the desired file.
+
+## Barcode splitting for command-line analysis
+
+We can use the [dataset abstraction](http://pacbiofileformats.readthedocs.org/en/3.0/DataSet.html) to generate different input xml files for each barcode in a dataset, which can then be passed to other tools as desired.  No new BAM files are created in the splitting, just the xml files.  We start with the converted but not yet barcoded `m.subreads.bam` and `m.scraps.bam` from above:
+
+```
+$ bam2bam --barcodes pacbio_barcoded_adapters.fasta -o m.barcoded m.subreads.bam m.scraps.bam
+```
+
+Create a dataset for the barcoded subreadset:
+
+```
+$ dataset create --type SubreadSet --name mySubreadSet m.barcoded.subreadset.xml m.barcoded.subreads.bam 
+```
+Now we use the `dataset split` tool to generate a subreadset xml for each barcode:
+
+```
+$ dataset split --barcodes m.barcoded.subreadset.xml 
+```
+
+The output is a chunk for each barcode, which we can see in the xml files, where the numbers are indexes into the barcode.fasta file used to label the barcodes:
+
+```
+    <Filters>
+        <Filter>
+            <pbbase:Properties>
+                <pbbase:Property Name="bc" Operator="=" Value="[26, 26]"/>
+            </pbbase:Properties>
+        </Filter>
+    </Filters>
+```
+To align, pass each xml to pbalign (or ccs, ...):
+
+```
+$ inXml=m.barcoded.chunk0.subreadset.xml
+$ outXml=m.barcoded.chunk0.alignmentset.xml
+$ pbalign $inXml  myReference.fasta $outXml
+```
+
