@@ -124,6 +124,7 @@ $ dataset split --barcodes m.barcoded.subreadset.xml
 The output is a chunk for each barcode, which we can see in the xml files, where the numbers are indexes into the barcode.fasta file used to label the barcodes:
 
 ```
+...
     <Filters>
         <Filter>
             <pbbase:Properties>
@@ -131,6 +132,7 @@ The output is a chunk for each barcode, which we can see in the xml files, where
             </pbbase:Properties>
         </Filter>
     </Filters>
+...
 ```
 To align, pass each xml to pbalign (or ccs, ...):
 
