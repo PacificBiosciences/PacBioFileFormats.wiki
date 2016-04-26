@@ -72,7 +72,7 @@ Using bamtools a list of subread files contained in a fofn can be converted to a
 $ bamtools merge -list subreadBamFiles.fofn -out subreads.bam
 ```
 
-## Filtering
+## Filtering by Barcode
 
 Example For Barcode #1:
 ```shell
@@ -141,4 +141,24 @@ $ inXml=m.barcoded.chunk0.subreadset.xml
 $ outXml=m.barcoded.chunk0.alignmentset.xml
 $ pbalign $inXml  myReference.fasta $outXml
 ```
+## Subreads bam to fasta/q
+A bam file containing subreads can be converted directly to a fasta/q file
+```
+$ bamtools convert -format fasta -in m.subreads.bam -out m.subreads.fasta
+$ bamtools convert -format fastq -in m.subreads.bam -out m.subreads.fastq
+```
+Or it is possible to include filtering for subread length and/or read quality values:
+```
+$ bamtools filter -length ">1000" -in m.subreads.bam | bamtools convert -format fasta -out m.subreads.filter.fasta
+$ bamtools filter -length ">1000" -tag "rq:>0.85" -in m.subreads.bam | bamtools convert -format fasta -out m.subreads.filterRQ.fasta
+```
 
+## CCS bam to fasta/q
+A CCS bam file can be converted to fasta/q using the same commands as for subreads, with the added ability to filter by number of subreads passes:
+```
+$ bamtools filter -length ">500" -tag "np:>5" -in m.ccs.bam | bamtools convert -format fastq -out m.ccs.fastq
+```
+For CCS reads the RQ value refers to the predicted accuracy of the CCS read. To generate a fastq for all reads between 1400 kb and 1600 kb at a predicted accuracy of 99.9%.
+```
+$ bamtools filter -length ">1400" -in m.ccs.bam | bamtools filter -length "<1600" -tag "rq:>0.999" | bamtools convert -format fastq -out m.ccs.filt.fastq
+```
