@@ -102,6 +102,8 @@ NOTE: The dash-character at the end of the command is required, as this directs 
 ```
 Direct the newly formatted data to the desired file.
 
+*See below for instructions on how to demultiplex BAM files using the dataset abstraction.
+
 ## Barcode splitting for command-line analysis
 
 We can use the [dataset abstraction](http://pacificbiosciences.github.io/pbcore/pbcore.io.dataset.html) to generate different input xml files for each barcode in a dataset, which can then be passed to other tools as desired.  No new BAM files are created in the splitting, just the xml files.  We start with the converted but not yet barcoded `m.subreads.bam` and `m.scraps.bam` from above and add barcodes using bam2bam:
@@ -150,6 +152,12 @@ $ pbalign m.barcoded.subreadset.xml myReference.fasta m.barcoded.alignmentset.xm
 $ dataset split --barcodes m.barcoded.alignmentset.xml
 ```
 Variant calls versus a reference can be called on pbalign outputs using `arrow`, or fastx files of various outputs can be generated following the steps below.
+
+Finally, if desired, we can generate a demultiplexed BAM file for each barcode using `dataset consolidate` (This will also work on unaligned BAM files in exactly the same way).
+
+```
+$ dataset consolidate m.barcoded.alignmentset.chunk0.xml barcode1--1.bam barcode1--1.xml
+```
 
 ## Subreads bam to fasta/q
 A bam file containing subreads can be converted directly to a fasta/q file
