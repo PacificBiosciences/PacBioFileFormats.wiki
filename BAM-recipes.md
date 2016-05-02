@@ -156,7 +156,7 @@ Variant calls versus a reference can be called on pbalign outputs using `arrow`,
 Finally, if desired, we can generate a demultiplexed BAM file for each barcode using `dataset consolidate` (This will also work on unaligned BAM files in exactly the same way).
 
 ```
-$ dataset consolidate m.barcoded.alignmentset.chunk0.xml barcode1--1.bam barcode1--1.xml
+$ dataset consolidate m.barcoded.alignmentset.chunk0.xml barcode0.bam barcode0.xml
 ```
 
 ## Subreads bam to fasta/q
