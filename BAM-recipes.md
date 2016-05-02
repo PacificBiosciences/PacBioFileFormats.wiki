@@ -141,6 +141,16 @@ $ inXml=m.barcoded.chunk0.subreadset.xml
 $ outXml=m.barcoded.chunk0.alignmentset.xml
 $ pbalign $inXml  myReference.fasta $outXml
 ```
+Alternatively, it is also possible to generate alignments or CCS consensuses on an entire input dataset with barcodes and split the result file using the same tools.  The key step is to run the barcode tagging step before other analyses:
+
+```
+$ bam2bam --barcodes pacbio_barcoded_adapters.fasta -o m.barcoded m.subreads.bam m.scraps.bam
+$ dataset create --type SubreadSet --name mySubreadSet m.barcoded.subreadset.xml m.barcoded.subreads.bam
+$ pbalign m.barcoded.subreadset.xml myReference.fasta m.barcoded.alignmentset.xml
+$ dataset split --barcodes m.barcoded.alignmentset.xml
+```
+
+
 ## Subreads bam to fasta/q
 A bam file containing subreads can be converted directly to a fasta/q file
 ```
