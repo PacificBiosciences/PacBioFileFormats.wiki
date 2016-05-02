@@ -149,7 +149,7 @@ $ dataset create --type SubreadSet --name mySubreadSet m.barcoded.subreadset.xml
 $ pbalign m.barcoded.subreadset.xml myReference.fasta m.barcoded.alignmentset.xml
 $ dataset split --barcodes m.barcoded.alignmentset.xml
 ```
-Variant calls versus a reference can be called on pbalign outputs using `arrow`, or fastx files of CCS outputs can be generated following the steps below.
+Variant calls versus a reference can be called on pbalign outputs using `arrow`, or fastx files of various outputs can be generated following the steps below.
 
 ## Subreads bam to fasta/q
 A bam file containing subreads can be converted directly to a fasta/q file
