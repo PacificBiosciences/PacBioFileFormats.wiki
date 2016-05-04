@@ -141,7 +141,7 @@ To align, pass each xml to pbalign (or ccs, ...):
 ```
 $ inXml=m.barcoded.chunk0.subreadset.xml
 $ outXml=m.barcoded.chunk0.alignmentset.xml
-$ pbalign $inXml  myReference.fasta $outXml
+$ pbalign $inXml myReference.fasta $outXml
 ```
 Alternatively, it is also possible to generate alignments or CCS consensuses on an entire input dataset with barcodes and split the result file using the same tools.  The key step is to run the barcode tagging step before other analyses:
 
