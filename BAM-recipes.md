@@ -102,9 +102,11 @@ NOTE: The dash-character at the end of the command is required, as this directs 
 ```
 Direct the newly formatted data to the desired file.
 
-*See below for instructions on how to demultiplex BAM files using the dataset abstraction.
+*See below for instructions on how to demultiplex BAM files using the dataset abstraction.  If you are a beta tester of version 3.0.4, please make use of the instructions above for manually splitting PacBio barcoded BAM files.
 
 ## Barcode splitting for command-line analysis
+
+**Note:  The following instructions are intended for use with the version 3.1 release of SMRT Analysis coming soon.
 
 We can use the [dataset abstraction](http://pacificbiosciences.github.io/pbcore/pbcore.io.dataset.html) to generate different input xml files for each barcode in a dataset, which can then be passed to other tools as desired.  No new BAM files are created in the splitting, just the xml files.  We start with the converted but not yet barcoded `m.subreads.bam` and `m.scraps.bam` from above and add barcodes using bam2bam:
 
