@@ -135,7 +135,15 @@ The output is a chunk for each barcode, which we can see in the xml files, where
         </Filter>
     </Filters>
 ...
+
 ```
+One downside to using `dataset split` is that the names of the output file will not necessarily correspond with the ID of the barcode. In the example above the XML file which has barcode value of 26 may actually be named something like `m.barcoded.chunk0.subreadset.xml`. However it is possible to use `dataset filter` directly and get the same result:
+
+```
+# note the output name is directly specified as is the barcode value
+$ dataset filter m.barcoded.subreadset.xml barcode_26.xml "bc=[26,26]"
+```
+
 To align, pass each xml to pbalign (or ccs, ...):
 
 ```
